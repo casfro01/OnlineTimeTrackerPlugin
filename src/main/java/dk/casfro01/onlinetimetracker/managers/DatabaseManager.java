@@ -84,14 +84,20 @@ public class DatabaseManager {
      */
     public synchronized void addSeconds(UUID uuid, String name, long sessionSeconds) {
         if (sessionSeconds <= 0) return;
-        try (PreparedStatement ps = connection.prepareStatement(
-                "INSERT INTO players (uuid, name, seconds) VALUES (?, ?, ?) " +
-                "ON CONFLICT(uuid) DO UPDATE SET name = excluded.name, " +
-                "seconds = seconds + excluded.seconds")) {
-            ps.setString(1, uuid.toString());
-            ps.setString(2, name);
-            ps.setLong(3, sessionSeconds);
-            ps.executeUpdate();
+        try {
+            try (PreparedStatement ps = connection.prepareStatement(
+                    "INSERT OR IGNORE INTO players (uuid, name, seconds) VALUES (?, ?, 0)")) {
+                ps.setString(1, uuid.toString());
+                ps.setString(2, name);
+                ps.executeUpdate();
+            }
+            try (PreparedStatement ps = connection.prepareStatement(
+                    "UPDATE players SET name = ?, seconds = seconds + ? WHERE uuid = ?")) {
+                ps.setString(1, name);
+                ps.setLong(2, sessionSeconds);
+                ps.setString(3, uuid.toString());
+                ps.executeUpdate();
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -102,9 +108,7 @@ public class DatabaseManager {
      */
     public synchronized void setSeconds(UUID uuid, String name, long totalSeconds) {
         try (PreparedStatement ps = connection.prepareStatement(
-                "INSERT INTO players (uuid, name, seconds) VALUES (?, ?, ?) " +
-                "ON CONFLICT(uuid) DO UPDATE SET name = excluded.name, " +
-                "seconds = excluded.seconds")) {
+                "INSERT OR REPLACE INTO players (uuid, name, seconds) VALUES (?, ?, ?)")) {
             ps.setString(1, uuid.toString());
             ps.setString(2, name);
             ps.setLong(3, totalSeconds);
