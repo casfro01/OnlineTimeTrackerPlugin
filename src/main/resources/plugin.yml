@@ -7,7 +7,7 @@ description: Tracks users onlinetime
 
 commands:
   onlinetime:
-    description: see and administer onlinetime for players
+    description: see and administer onlinetime for players. `/onlinetime [top|toggle|reset|reload|<spiller>]`
     usage: /onlinetime [top|toggle|reset|reload|<spiller>]
     aliases: [ot, playtime]
 
