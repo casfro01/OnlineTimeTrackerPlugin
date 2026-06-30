@@ -27,6 +27,13 @@ public final class OnlineTimeTracker extends JavaPlugin {
         instance = this;
         saveDefaultConfig();
 
+        try{
+            Class.forName("org.sqlite.JDBC");
+        }
+        catch (Exception e){
+            getLogger().severe("Tried to load SQLite, but failed... trying again");
+        }
+
         // Managers
         databaseManager = new DatabaseManager(this);
         if (!databaseManager.init()) {
