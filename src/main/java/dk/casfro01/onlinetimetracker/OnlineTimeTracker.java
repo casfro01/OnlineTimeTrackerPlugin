@@ -31,13 +31,13 @@ public final class OnlineTimeTracker extends JavaPlugin {
             Class.forName("org.sqlite.JDBC");
         }
         catch (Exception e){
-            getLogger().severe("Tried to load SQLite, but failed... trying again");
+            getLogger().severe("Failed to load SQLite driver - retrying via DatabaseManager.");
         }
 
         // Managers
         databaseManager = new DatabaseManager(this);
         if (!databaseManager.init()) {
-            getLogger().severe("Could not connect to database — disabling plugin.");
+            getLogger().severe("Could not connect to database - disabling plugin.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -50,7 +50,7 @@ public final class OnlineTimeTracker extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
         getServer().getPluginManager().registerEvents(new MenuListener(this), this);
 
-        // Kommando
+        // Command
         getCommand("onlinetime").setExecutor(new OnlineTimeCommand(this));
 
         // Tasks
@@ -58,37 +58,44 @@ public final class OnlineTimeTracker extends JavaPlugin {
         long actionBarTicks = Math.max(1, actionBarIntervalSecs) * 20L;
         new ActionBarTask(this).runTaskTimer(this, 40L, actionBarTicks);
 
-        // Leaderboard opdateres hvert 15. minut (async)
+        // Leaderboard updates every 15 minutes (async)
         new LeaderboardUpdateTask(this)
             .runTaskTimerAsynchronously(this, 60L, 20L * 60 * 15);
 
-        // API post (interval fra config, i minutter)
+        // API post (interval from config, in minutes)
         long apiMins = getConfig().getLong("api.refresh-time", 5);
         long apiTicks = Math.max(1, apiMins) * 60L * 20L;
         new ApiPostTask(this)
             .runTaskTimerAsynchronously(this, 200L, apiTicks);
 
-        // Periodisk DB-flush hvert 5. minut (backup mod crash)
+        // Periodic DB flush every 5 minutes (backup against crashes)
         new DatabaseFlushTask(this)
             .runTaskTimerAsynchronously(this, 20L * 60 * 5, 20L * 60 * 5);
 
-        // Indlæs leaderboard med det samme
+        // Register already-online players into the cache (handles reloads)
+        for (org.bukkit.entity.Player player : getServer().getOnlinePlayers()) {
+            cacheManager.onJoinSync(player);
+            getServer().getScheduler().runTaskAsynchronously(this,
+                () -> cacheManager.onJoinLoadAsync(player));
+        }
+
+        // Load leaderboard immediately on startup
         getServer().getScheduler().runTaskAsynchronously(this,
             () -> leaderboardManager.updateLeaderboard());
 
-        getLogger().info("OnlineTimeTracker er startet!");
+        getLogger().info("OnlineTimeTracker started!");
     }
 
     @Override
     public void onDisable() {
-        // Gem alle aktive sessioner til DB
+        // Flush all active sessions to the database
         if (cacheManager != null) {
             cacheManager.flushAll();
         }
         if (databaseManager != null) {
             databaseManager.close();
         }
-        getLogger().info("OnlineTimeTracker er stoppet. Al data gemt.");
+        getLogger().info("OnlineTimeTracker stopped. All data saved.");
     }
 
     public static OnlineTimeTracker getInstance() { return instance; }

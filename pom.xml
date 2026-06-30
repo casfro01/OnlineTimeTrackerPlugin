@@ -40,10 +40,6 @@
                         <configuration>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <relocations>
-                                <relocation>
-                                    <pattern>org.sqlite</pattern>
-                                    <shadedPattern>dk.casfro01.onlinetimetracker.libs.sqlite</shadedPattern>
-                                </relocation>
                             </relocations>
                         </configuration>
                     </execution>

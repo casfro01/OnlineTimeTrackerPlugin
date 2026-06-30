@@ -17,7 +17,7 @@ import java.util.List;
 
 public class LeaderboardGUI {
 
-    public static final String TITLE = ChatColor.DARK_AQUA + "" + ChatColor.BOLD + "Top 15 Online Tid";
+    public static final String TITLE = ChatColor.DARK_AQUA + "" + ChatColor.BOLD + "Top 15 Online Time";
 
     /**
      * 3 rows (27 seats)
