@@ -11,6 +11,8 @@ api:
 
 # Actionbar on players screen
 display:
+  # Whether the action bar feature is available at all (server-wide)
+  actionbar-enabled: true
   # Opdateringsinterval for action bar (i sekunder)
   update-interval: 2
 

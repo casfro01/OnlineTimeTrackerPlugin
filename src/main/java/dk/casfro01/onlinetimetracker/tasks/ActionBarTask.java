@@ -17,6 +17,7 @@ public class ActionBarTask extends BukkitRunnable {
 
     @Override
     public void run() {
+        if (!plugin.getConfig().getBoolean("display.actionbar-enabled", true)) return;
         for (Player player : plugin.getServer().getOnlinePlayers()) {
             if (!plugin.getCacheManager().isDisplayEnabled(player.getUniqueId())) continue;
 

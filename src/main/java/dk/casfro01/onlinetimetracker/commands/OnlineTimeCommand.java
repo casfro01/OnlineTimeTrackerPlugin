@@ -170,6 +170,10 @@ public class OnlineTimeCommand implements CommandExecutor {
     }
 
     private void toggleActionBar(Player player) {
+        if (!plugin.getConfig().getBoolean("display.actionbar-enabled", true)) {
+            player.sendMessage(PREFIX + ChatColor.RED + "Action bar is disabled by the server admin.");
+            return;
+        }
         plugin.getCacheManager().toggleDisplay(player.getUniqueId());
         boolean enabled = plugin.getCacheManager().isDisplayEnabled(player.getUniqueId());
         if (enabled) {
