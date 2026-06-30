@@ -54,7 +54,7 @@ public class ApiManager {
     }
 
     private String buildJson(List<PlayerData> leaderboard) {
-        StringBuilder sb = new StringBuilder("{[");
+        StringBuilder sb = new StringBuilder("[");
         for (int i = 0; i < leaderboard.size(); i++) {
             if (i > 0) sb.append(",");
             PlayerData pd = leaderboard.get(i);
@@ -66,7 +66,7 @@ public class ApiManager {
               .append("\"valueMinutes\":").append(minutes)
               .append("}");
         }
-        sb.append("]}");
+        sb.append("]");
         return sb.toString();
     }
 
