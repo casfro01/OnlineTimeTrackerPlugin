@@ -1,0 +1,23 @@
+# === OnlineTimeTracker Config ===
+
+# API
+api:
+  # URL to API endpoint
+  url: ""
+  # Bearer token for authorization
+  token: ""
+  # Post rate (in minutes)
+  refresh-time: 60
+
+# Actionbar on players screen
+display:
+  # Opdateringsinterval for action bar (i sekunder)
+  update-interval: 2
+
+# Messages (use & for colors)
+messages:
+  prefix: "&8[&bOnlineTiMe&8] &r"
+  no-permission: "&cYou don't have permission to use that."
+  reset-dumped: "&aData saved to: &e{file}"
+  reset-done: "&cAll data has been deleted!"
+  reload-done: "&aConfig reloaded."

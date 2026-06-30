@@ -1,0 +1,20 @@
+name: OnlineTimeTracker
+version: '${project.version}'
+main: dk.casfro01.onlinetimetracker.OnlineTimeTracker
+api-version: 1.8
+authors: [cfj1211]
+description: Tracks users onlinetime
+
+commands:
+  onlinetime:
+    description: see and administer onlinetime for players
+    usage: /onlinetime [top|toggle|reset|reload|<spiller>]
+    aliases: [ot, playtime]
+
+permissions:
+  onlinetimetracker.use:
+    description: Use /onlinetime
+    default: true
+  onlinetimetracker.admin:
+    description: Access to admin commands (reset, reload)
+    default: op
