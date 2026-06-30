@@ -18,7 +18,7 @@ display:
 
 # Messages (use & for colors)
 messages:
-  prefix: "&8[&bOnlineTiMe&8] &r"
+  prefix: "&8[&bOnlineTime&8] &r"
   no-permission: "&cYou don't have permission to use that."
   reset-dumped: "&aData saved to: &e{file}"
   reset-done: "&cAll data has been deleted!"

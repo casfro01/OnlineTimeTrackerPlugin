@@ -17,10 +17,10 @@ public final class OnlineTimeTracker extends JavaPlugin {
 
     private static OnlineTimeTracker instance;
 
-    private DatabaseManager  databaseManager;
-    private CacheManager     cacheManager;
+    private DatabaseManager databaseManager;
+    private CacheManager cacheManager;
     private LeaderboardManager leaderboardManager;
-    private ApiManager       apiManager;
+    private ApiManager apiManager;
 
     @Override
     public void onEnable() {
@@ -28,12 +28,16 @@ public final class OnlineTimeTracker extends JavaPlugin {
         saveDefaultConfig();
 
         // Managers
-        databaseManager    = new DatabaseManager(this);
-        databaseManager.init();
+        databaseManager = new DatabaseManager(this);
+        if (!databaseManager.init()) {
+            getLogger().severe("Could not connect to database — disabling plugin.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
 
-        cacheManager       = new CacheManager(this);
+        cacheManager = new CacheManager(this);
         leaderboardManager = new LeaderboardManager(this);
-        apiManager         = new ApiManager(this);
+        apiManager = new ApiManager(this);
 
         // Listeners
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
@@ -80,9 +84,9 @@ public final class OnlineTimeTracker extends JavaPlugin {
         getLogger().info("OnlineTimeTracker er stoppet. Al data gemt.");
     }
 
-    public static OnlineTimeTracker getInstance()       { return instance; }
-    public DatabaseManager getDatabaseManager()         { return databaseManager; }
-    public CacheManager getCacheManager()               { return cacheManager; }
-    public LeaderboardManager getLeaderboardManager()   { return leaderboardManager; }
-    public ApiManager getApiManager()                   { return apiManager; }
+    public static OnlineTimeTracker getInstance() { return instance; }
+    public DatabaseManager getDatabaseManager() { return databaseManager; }
+    public CacheManager getCacheManager() { return cacheManager; }
+    public LeaderboardManager getLeaderboardManager() { return leaderboardManager; }
+    public ApiManager getApiManager() { return apiManager; }
 }

@@ -23,7 +23,7 @@ public class DatabaseManager {
         this.plugin = plugin;
     }
 
-    public synchronized void init() {
+    public synchronized boolean init() {
         try {
             File dataFolder = plugin.getDataFolder();
             if (!dataFolder.exists()) dataFolder.mkdirs();
@@ -42,8 +42,10 @@ public class DatabaseManager {
                 );
             }
             plugin.getLogger().info("Database created.");
+            return true;
         } catch (Exception e) {
-            plugin.getLogger().severe("Could not init database because: " + e.getMessage());
+            plugin.getLogger().severe("Could not init database: " + e.getMessage());
+            return false;
         }
     }
 
@@ -54,6 +56,14 @@ public class DatabaseManager {
             }
         } catch (SQLException e) {
             plugin.getLogger().severe("Error occurred when closing database: " + e.getMessage());
+        }
+    }
+
+    private boolean isConnected() {
+        try {
+            return connection != null && !connection.isClosed();
+        } catch (SQLException e) {
+            return false;
         }
     }
 
