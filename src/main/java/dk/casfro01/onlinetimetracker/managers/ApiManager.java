@@ -58,11 +58,12 @@ public class ApiManager {
         for (int i = 0; i < leaderboard.size(); i++) {
             if (i > 0) sb.append(",");
             PlayerData pd = leaderboard.get(i);
+            long minutes = pd.getSeconds() / 60;
             sb.append("{")
               .append("\"rank\":").append(i + 1).append(",")
-              .append("\"uuid\":\"").append(pd.getUuid()).append("\",")
-              .append("\"name\":\"").append(escapeJson(pd.getName())).append("\",")
-              .append("\"seconds\":").append(pd.getSeconds())
+              .append("\"playerUuid\":\"").append(pd.getUuid()).append("\",")
+              .append("\"playerName\":\"").append(escapeJson(pd.getName())).append("\",")
+              .append("\"valueMinutes\":").append(minutes)
               .append("}");
         }
         sb.append("]}");
